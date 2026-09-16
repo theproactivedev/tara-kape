@@ -1,7 +1,8 @@
 'use client';
 
 import Image from 'next/image';
-import React from 'react';
+import { Check } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
 
 import RoastDots from '../RoastDots';
 import AddToBagLink from './AddToBagLink';
@@ -17,6 +18,16 @@ type ShopProps = {
 
 const Shop: React.FC<ShopProps> = ({ products, userId }) => {
   const refreshCart = useCartStore((state) => state.refreshCart);
+  const [addedProducts, setAddedProducts] = useState<Record<string, boolean>>({});
+  const resetTimers = useRef<Map<string, number>>(new Map());
+
+  useEffect(() => {
+    const timers = resetTimers.current;
+
+    return () => {
+      timers.forEach((timer) => window.clearTimeout(timer));
+    };
+  }, []);
 
   const handleAddToCart = async (bean: ProductWithId) => {
     const productId = bean.id ?? bean._id;
@@ -27,6 +38,22 @@ const Shop: React.FC<ShopProps> = ({ products, userId }) => {
 
     await addToCart(userId, productId);
     await refreshCart(userId);
+
+    const existingTimer = resetTimers.current.get(productId);
+    if (existingTimer) {
+      window.clearTimeout(existingTimer);
+    }
+
+    setAddedProducts((current) => ({ ...current, [productId]: true }));
+    const resetTimer = window.setTimeout(() => {
+      setAddedProducts((current) => {
+        const next = { ...current };
+        delete next[productId];
+        return next;
+      });
+      resetTimers.current.delete(productId);
+    }, 2_000);
+    resetTimers.current.set(productId, resetTimer);
   };
 
   if (!products.length) {
@@ -94,7 +121,13 @@ const Shop: React.FC<ShopProps> = ({ products, userId }) => {
                       className="focus-ring text-terracotta rounded-sm text-sm font-semibold"
                       onClick={() => handleAddToCart(bean)}
                     >
-                      Add to bag →
+                      {addedProducts[bean.id ?? bean._id]
+                        ? (
+                          <>
+                            Added <Check className="h-4 w-4" aria-hidden="true" />
+                          </>
+                        )
+                        : 'Add to bag →'}
                     </Button>
                   )
                   : <AddToBagLink />
