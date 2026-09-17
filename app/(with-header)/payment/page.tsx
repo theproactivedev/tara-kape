@@ -12,11 +12,11 @@ export default function CheckoutPage() {
   const [clientSecret, setClientSecret] = useState('');
   const [paymentError, setPaymentError] = useState<string | null>(null);
 
-  if (!session?.user?.id) {
-    return;
-  }
-
   useEffect(() => {
+    if (!session?.user?.id) {
+      return;
+    }
+
     const controller = new AbortController();
 
     async function createPaymentIntent() {
@@ -43,6 +43,10 @@ export default function CheckoutPage() {
     createPaymentIntent();
     return () => controller.abort();
   }, [session?.user?.id]);
+
+  if (!session?.user?.id) {
+    return null;
+  }
 
   if (paymentError) {
     return (

@@ -1,5 +1,6 @@
 import { HydratedDocument, Schema, Types, model, models } from 'mongoose';
-import { IProduct } from './product.model';
+import './product.model';
+import type { IProduct } from './product.model';
 
 export interface ICartItem {
   product: string | Types.ObjectId | IProduct;
