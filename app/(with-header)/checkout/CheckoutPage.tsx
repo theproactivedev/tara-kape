@@ -251,7 +251,7 @@ export default function CheckoutPage({ user } : { user: UserDocument | null }) {
                   {isSubmitting ? 'Saving details...' : 'Save shipping information'}
                 </button>
                 <p className="text-coffee-soft text-center text-sm">
-                  After saving shipping information, you'll be redirected to a payment page to complete purchase.
+                  After saving shipping information, you&apos;ll be redirected to a payment page to complete purchase.
                 </p>
               </form>
             </section>

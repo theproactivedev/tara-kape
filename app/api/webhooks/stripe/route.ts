@@ -53,14 +53,14 @@ export async function POST(request: NextRequest) {
       ],
     });
     if (!order) {
-      return NextResponse.json({ error: 'Order for payment intent was not found.' }, { status: 404 });
+      return NextResponse.json(
+        { error: 'Order for payment intent was not found.' },
+        { status: 404 },
+      );
     }
 
     if (order.paymentIntentId !== paymentIntent.id) {
-      await Order.updateOne(
-        { _id: order._id },
-        { $set: { paymentIntentId: paymentIntent.id } },
-      );
+      await Order.updateOne({ _id: order._id }, { $set: { paymentIntentId: paymentIntent.id } });
     }
 
     if (event.type === 'payment_intent.succeeded') {
@@ -79,7 +79,7 @@ export async function POST(request: NextRequest) {
             }
 
             return {
-              productId: item.product._id.toString(),
+              productId: item.product._id?.toString(),
               quantity: item.quantity,
               unitPrice: Number(item.product.price),
             };
@@ -89,7 +89,9 @@ export async function POST(request: NextRequest) {
         if (currentSnapshotHash === order.cartSnapshotHash) {
           const clearResult = await clearCartForUser(order.user.toString(), cart.updatedAt);
           if (!clearResult.success) {
-            console.warn(`Cart was not cleared for payment ${paymentIntent.id}: ${clearResult.error}`);
+            console.warn(
+              `Cart was not cleared for payment ${paymentIntent.id}: ${clearResult.error}`,
+            );
           }
         } else {
           console.warn(`Cart changed before payment ${paymentIntent.id} was fulfilled.`);

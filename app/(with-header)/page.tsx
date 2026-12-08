@@ -5,20 +5,20 @@ import Image from 'next/image';
 
 import LogoWhite from '@/public/logo-white.svg';
 import Shop from '@/components/shop/Shop';
-import Header from '@/components/shared/Header';
-import { GetAllProducts, getAllProducts, ProductWithId } from '@/lib/actions/getAllProducts';
+import { GetAllProducts, getAllProducts } from '@/lib/actions/getAllProducts';
 import { useSession } from 'next-auth/react';
 import { SubmitEvent, useEffect, useState } from 'react';
 import { useCartStore } from '@/store/cartStore';
 import { subscribe } from '@/lib/actions/subscribe';
+import { IProduct } from '@/database/product.model';
 
 export default function Home() {
   const { data: session } = useSession();
-  const [coffeeProducts, setCoffeeProducts] = useState<ProductWithId[] | []>([]);
+  const [coffeeProducts, setCoffeeProducts] = useState<IProduct[] | []>([]);
   const refreshCart = useCartStore((state) => state.refreshCart);
 
-  const [email, setEmail] = useState("");
-  const [emailSuccessMsg, setEmailSuccessMsg] = useState("");
+  const [email, setEmail] = useState('');
+  const [emailSuccessMsg, setEmailSuccessMsg] = useState('');
 
   useEffect(() => {
     getAllProducts().then((productResult: GetAllProducts) => {
@@ -34,11 +34,11 @@ export default function Home() {
     e.preventDefault();
 
     await subscribe(email);
-    setEmailSuccessMsg("Thank you for subscribing!");
+    setEmailSuccessMsg('Thank you for subscribing!');
     setEmail('');
 
     setTimeout(() => {
-      setEmailSuccessMsg("");
+      setEmailSuccessMsg('');
     }, 5000);
   }
 
@@ -197,39 +197,36 @@ export default function Home() {
         <div className="bg-cream-deep mx-auto max-w-4xl rounded-3xl px-8 py-14 text-center md:flex-row md:justify-between md:text-left">
           <div className="flex flex-row items-center gap-6">
             <div>
-            <h3 className="text-pine font-serif text-2xl">Get first dibs on new roasts.</h3>
-            <p className="text-coffee mt-1 text-sm">
-              One email a week, sent the morning we roast. No spam, ever.
-            </p>
-          </div>
-          <form className="flex w-full max-w-sm gap-2" onSubmit={handleSubscribeEmail}>
-            <label htmlFor="email" className="sr-only">
-              Email address
-            </label>
-            <input
-              id="email"
-              type="email"
-              required
-              placeholder="you@example.com"
-              className="focus-ring border-coffee/44 text-pine w-full rounded-full border bg-white/60 px-4 py-2.5 text-sm"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-            <button
-              type="submit"
-              className="focus-ring bg-terracotta shrink-0 rounded-full px-5 py-2.5 text-sm font-semibold text-white"
-            >
-              Subscribe
-            </button>
-          </form>
-          </div>
-          {emailSuccessMsg &&
-            <div className="mt-3 text-right text-sm mr-6 text-terracotta">
-              {emailSuccessMsg}
+              <h3 className="text-pine font-serif text-2xl">Get first dibs on new roasts.</h3>
+              <p className="text-coffee mt-1 text-sm">
+                One email a week, sent the morning we roast. No spam, ever.
+              </p>
             </div>
-          }
+            <form className="flex w-full max-w-sm gap-2" onSubmit={handleSubscribeEmail}>
+              <label htmlFor="email" className="sr-only">
+                Email address
+              </label>
+              <input
+                id="email"
+                type="email"
+                required
+                placeholder="you@example.com"
+                className="focus-ring border-coffee/44 text-pine w-full rounded-full border bg-white/60 px-4 py-2.5 text-sm"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+              <button
+                type="submit"
+                className="focus-ring bg-terracotta shrink-0 rounded-full px-5 py-2.5 text-sm font-semibold text-white"
+              >
+                Subscribe
+              </button>
+            </form>
+          </div>
+          {emailSuccessMsg && (
+            <div className="text-terracotta mt-3 mr-6 text-right text-sm">{emailSuccessMsg}</div>
+          )}
         </div>
-        
       </section>
 
       {/* ================= FOOTER ================= */}
@@ -256,7 +253,7 @@ export default function Home() {
               <ul className="mt-4 space-y-2.5">
                 {col.links.map((l) => (
                   <li key={l}>
-                    <a href="#" className="focus-ring text-cream text-sm cursor-text">
+                    <a href="#" className="focus-ring text-cream cursor-text text-sm">
                       {l}
                     </a>
                   </li>
@@ -266,24 +263,27 @@ export default function Home() {
           ))}
 
           {[
-            { title: 'Follow', links: [
-              {
-                label: 'LinkedIn',
-                value: 'https://www.linkedin.com/in/eirin-gonzales-5951aa9b/'
-              },
-              {
-                label: 'GitHub',
-                value: 'https://github.com/theproactivedev'
-              },
-              {
-                label: 'Email',
-                value: 'mailto:eiringonzales@gmail.com'
-              },
-              {
-                label: 'Website',
-                value: 'https://eiringonzales.com'
-              }
-            ]},
+            {
+              title: 'Follow',
+              links: [
+                {
+                  label: 'LinkedIn',
+                  value: 'https://www.linkedin.com/in/eirin-gonzales-5951aa9b/',
+                },
+                {
+                  label: 'GitHub',
+                  value: 'https://github.com/theproactivedev',
+                },
+                {
+                  label: 'Email',
+                  value: 'mailto:eiringonzales@gmail.com',
+                },
+                {
+                  label: 'Website',
+                  value: 'https://eiringonzales.com',
+                },
+              ],
+            },
           ].map((col) => (
             <div key={col.title}>
               <p className="text-terracotta font-mono text-xs tracking-wider uppercase">
@@ -292,7 +292,12 @@ export default function Home() {
               <ul className="mt-4 space-y-2.5">
                 {col.links.map((l) => (
                   <li key={l.value}>
-                    <a href={l.value} className="focus-ring text-cream hover:text-terracotta text-sm" target="_blank" rel="noopener noreferrer">
+                    <a
+                      href={l.value}
+                      className="focus-ring text-cream hover:text-terracotta text-sm"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       {l.label}
                     </a>
                   </li>

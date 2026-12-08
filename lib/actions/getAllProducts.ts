@@ -3,14 +3,10 @@
 import connectToDatabase from '@/database/mongodb';
 import Product, { IProduct } from '@/database/product.model';
 
-export interface ProductWithId extends IProduct {
-  id: string;
-}
-
 export interface GetAllProducts {
   success: boolean;
-  products?: ProductWithId[];
-  error?: string
+  products?: IProduct[];
+  error?: string;
 }
 
 export async function getAllProducts(): Promise<GetAllProducts> {
@@ -23,7 +19,7 @@ export async function getAllProducts(): Promise<GetAllProducts> {
       return {
         ...rest,
         id: _id.toString(),
-      } as ProductWithId;
+      } as IProduct;
     });
 
     return {

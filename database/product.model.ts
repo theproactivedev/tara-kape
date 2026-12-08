@@ -15,6 +15,8 @@ export interface IProduct {
    * Keep numeric `price` for calculations and `priceLabel` for display when needed.
    */
   priceLabel?: string;
+  _id?: string;
+  id: string;
 }
 
 const productSchema = new Schema<IProduct>(

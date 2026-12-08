@@ -45,7 +45,12 @@ export async function POST() {
       }
 
       const price = Number(item.product.price);
-      if (!Number.isFinite(price) || price < 0 || !Number.isInteger(item.quantity) || item.quantity < 1) {
+      if (
+        !Number.isFinite(price) ||
+        price < 0 ||
+        !Number.isInteger(item.quantity) ||
+        item.quantity < 1
+      ) {
         throw new Error('A cart item has an invalid price or quantity.');
       }
 
@@ -54,7 +59,7 @@ export async function POST() {
       }
 
       return {
-        productId: item.product._id.toString(),
+        productId: item.product._id?.toString(),
         quantity: item.quantity,
         price,
         name: item.product.name,
@@ -102,10 +107,7 @@ export async function POST() {
       },
     });
 
-    await Order.updateOne(
-      { _id: order._id },
-      { $set: { paymentIntentId: paymentIntent.id } },
-    );
+    await Order.updateOne({ _id: order._id }, { $set: { paymentIntentId: paymentIntent.id } });
 
     return NextResponse.json({
       clientSecret: paymentIntent.client_secret,

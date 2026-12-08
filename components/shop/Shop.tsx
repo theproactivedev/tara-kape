@@ -8,11 +8,11 @@ import RoastDots from '../RoastDots';
 import AddToBagLink from './AddToBagLink';
 import { Button } from '../ui/button';
 import { addToCart } from '@/lib/actions/addToCart';
-import type { ProductWithId } from '@/lib/actions/getAllProducts';
 import { useCartStore } from '@/store/cartStore';
+import { IProduct } from '@/database/product.model';
 
 type ShopProps = {
-  products: ProductWithId[];
+  products: IProduct[];
   userId?: string;
 };
 
@@ -29,7 +29,7 @@ const Shop: React.FC<ShopProps> = ({ products, userId }) => {
     };
   }, []);
 
-  const handleAddToCart = async (bean: ProductWithId) => {
+  const handleAddToCart = async (bean: IProduct) => {
     const productId = bean.id ?? bean._id;
 
     if (!userId || !productId) {
@@ -74,7 +74,7 @@ const Shop: React.FC<ShopProps> = ({ products, userId }) => {
       </div>
 
       <div className="grid gap-8 md:grid-cols-3">
-        {products.map((bean: ProductWithId) => (
+        {products.map((bean: IProduct) => (
           <div
             key={bean.id ?? bean._id ?? bean.name}
             className="group border-pine/22 bg-cream-deep flex flex-col overflow-hidden rounded-2xl border transition-shadow hover:shadow-lg"
@@ -107,31 +107,30 @@ const Shop: React.FC<ShopProps> = ({ products, userId }) => {
                   >
                     {note}
                   </span>
-                ))}  
+                ))}
               </div>
 
               <div className="border-pine/22 mt-6 flex items-center justify-between border-t pt-4">
                 <span className="text-pine font-serif text-lg">
                   ${bean.price} <span className="text-coffee/99 text-xs">/ 12oz</span>
                 </span>
-                {userId
-                  ? (
-                    <Button
-                      variant="ghost"
-                      className="focus-ring text-terracotta rounded-sm text-sm font-semibold"
-                      onClick={() => handleAddToCart(bean)}
-                    >
-                      {addedProducts[bean.id ?? bean._id]
-                        ? (
-                          <>
-                            Added <Check className="h-4 w-4" aria-hidden="true" />
-                          </>
-                        )
-                        : 'Add to bag →'}
-                    </Button>
-                  )
-                  : <AddToBagLink />
-                }
+                {userId ? (
+                  <Button
+                    variant="ghost"
+                    className="focus-ring text-terracotta rounded-sm text-sm font-semibold"
+                    onClick={() => handleAddToCart(bean)}
+                  >
+                    {bean && addedProducts[bean.id ?? bean._id] ? (
+                      <>
+                        Added <Check className="h-4 w-4" aria-hidden="true" />
+                      </>
+                    ) : (
+                      'Add to bag →'
+                    )}
+                  </Button>
+                ) : (
+                  <AddToBagLink />
+                )}
               </div>
             </div>
           </div>
