@@ -1,4 +1,4 @@
-﻿import { Document, Schema, models, model, Types } from 'mongoose';
+﻿import { Schema, models, model, Types } from 'mongoose';
 
 export type OrderPaymentStatus = 'pending' | 'paid' | 'failed' | 'canceled';
 
@@ -15,7 +15,7 @@ export interface IOrderProduct {
 /**
  * Order document interface
  */
-export interface IOrder extends Document {
+export interface IOrder {
     user: Types.ObjectId;
     products: IOrderProduct[];
     createdAt: Date;
