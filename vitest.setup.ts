@@ -2,6 +2,7 @@ import '@testing-library/jest-dom/vitest';
 import { server } from '@/test/server';
 import React from 'react';
 import { ImageProps } from 'next/image';
+import { afterAll, afterEach, beforeAll, vi } from 'vitest';
 
 beforeAll(() => server.listen({ onUnhandledFrame: 'error' }));
 
