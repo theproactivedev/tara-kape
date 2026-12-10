@@ -201,6 +201,10 @@ export default function Home() {
               <p className="text-coffee mt-1 text-sm">
                 One email a week, sent the morning we roast. No spam, ever.
               </p>
+              <p className="text-coffee mt-1 text-sm italic">
+                This is only added for content. On free tier of Resend, it only allows me to send to
+                1 email address which is my email (eiringonzales@gmail.com).
+              </p>
             </div>
             <form className="flex w-full max-w-sm gap-2" onSubmit={handleSubscribeEmail}>
               <label htmlFor="email" className="sr-only">
