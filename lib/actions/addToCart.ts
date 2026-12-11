@@ -1,7 +1,7 @@
 'use server';
 
 import connectToDatabase from '@/database/mongodb';
-import Cart, { ICartPopulated } from '@/database/cart.model';
+import Cart, { CartDocument } from '@/database/cart.model';
 import Product from '@/database/product.model';
 
 export async function addToCart(userId: string, productId: string, quantity = 1) {
@@ -17,13 +17,13 @@ export async function addToCart(userId: string, productId: string, quantity = 1)
       };
     }
 
-    let cart: ICartPopulated | null = await Cart.findOne({ user: userId });
+    let cart: CartDocument | null = await Cart.findOne({ user: userId });
 
     if (!cart) {
       cart = (await Cart.create({
         user: userId,
         items: [{ product: product._id, quantity, priceAtAdd: product.price }],
-      })) as ICartPopulated;
+      })) as CartDocument;
 
       return {
         success: true,

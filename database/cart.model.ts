@@ -1,4 +1,4 @@
-import { Schema, Types, model, models } from 'mongoose';
+import { HydratedDocument, Schema, Types, model, models } from 'mongoose';
 import './product.model';
 import type { IProduct } from './product.model';
 
@@ -16,6 +16,8 @@ interface ICartBase<TProduct = Types.ObjectId> {
 
 export type ICart = ICartBase; // unpopulated
 export type ICartPopulated = ICartBase<IProduct>; // after .populate('items.product')
+
+export type CartDocument = HydratedDocument<ICart>;
 
 const CartItemSchema = new Schema(
   {

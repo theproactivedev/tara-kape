@@ -1,7 +1,7 @@
 'use server';
 
 import connectToDatabase from '@/database/mongodb';
-import Cart, { ICartPopulated } from '@/database/cart.model';
+import Cart, { CartDocument } from '@/database/cart.model';
 import Product from '@/database/product.model';
 
 export type UpdateCartItemQuantityResult = { success: true } | { success: false; error: string };
@@ -37,7 +37,7 @@ export async function updateCartItemQuantity(
       };
     }
 
-    const cart: ICartPopulated | null = await Cart.findOne({ user: userId });
+    const cart: CartDocument | null = await Cart.findOne({ user: userId });
 
     if (!cart) {
       return {
