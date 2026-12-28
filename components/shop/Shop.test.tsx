@@ -1,6 +1,6 @@
 import { useCartStore } from '@/store/cartStore';
 import { beforeEach, expect, it, vi } from 'vitest';
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { addToCart } from '@/lib/actions/addToCart';
 import { createTestProducts, createTestSession } from '@/test/fixtures';
@@ -23,13 +23,21 @@ it('updates the header item count after adding a product', async () => {
   const allProducts = createTestProducts();
 
   vi.mocked(addToCart).mockResolvedValue({ success: true });
-  vi.mocked(getCart).mockResolvedValue({
-    success: true,
-    cart: {
-      user: session.user.id,
-      items: [{ product: allProducts[0], quantity: 1, priceAtAdd: allProducts[0].price }],
-    },
-  });
+  vi.mocked(getCart)
+    .mockResolvedValueOnce({
+      success: true,
+      cart: {
+        user: session.user.id,
+        items: [{ product: allProducts[2], quantity: 1, priceAtAdd: allProducts[2].price }],
+      },
+    })
+    .mockResolvedValueOnce({
+      success: true,
+      cart: {
+        user: session.user.id,
+        items: [{ product: allProducts[2], quantity: 2, priceAtAdd: allProducts[2].price }],
+      },
+    });
 
   renderWithSession(
     <>
@@ -39,7 +47,18 @@ it('updates the header item count after adding a product', async () => {
     session,
   );
 
-  expect(screen.getByRole('link', { name: /Bag · 0/ })).toBeInTheDocument();
-  await user.click(screen.getAllByRole('button', { name: /^Add to bag/ })[0]);
-  expect(screen.getByRole('link', { name: /Bag · 1/ })).toBeInTheDocument();
+  expect(await screen.findByRole('link', { name: /Bag · 0/ })).toBeInTheDocument();
+
+  const heading = screen.getByRole('heading', { name: 'Mandheling Dusk' });
+  const card = heading.closest<HTMLElement>('.group');
+
+  if (!card) {
+    throw new Error('Product card is not found');
+  }
+
+  const addButton = within(card).getByRole('button', { name: /^Add to bag/ });
+  await user.click(addButton);
+  expect(await screen.findByRole('link', { name: /Bag · 1/ })).toBeInTheDocument();
+  await user.click(addButton);
+  expect(await screen.findByRole('link', { name: /Bag · 2/ })).toBeInTheDocument();
 });

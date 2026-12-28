@@ -1,11 +1,7 @@
 'use client';
 
 import { SubmitEvent, useState } from 'react';
-import {
-  PaymentElement,
-  useStripe,
-  useElements,
-} from '@stripe/react-stripe-js';
+import { PaymentElement, useStripe, useElements } from '@stripe/react-stripe-js';
 
 export default function StripeCheckoutForm() {
   const stripe = useStripe();
@@ -35,18 +31,21 @@ export default function StripeCheckoutForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form name="stripe-payment-form" onSubmit={handleSubmit} className="space-y-6">
       <div className="border-pine/15 rounded-2xl border bg-white/60 p-4 sm:p-5">
         <PaymentElement />
       </div>
-
-      <div className="flex items-center gap-2 text-xs text-coffee-soft">
+  
+      <div className="text-coffee-soft flex items-center gap-2 text-xs">
         <span className="bg-terracotta h-1.5 w-1.5 rounded-full" />
         Your payment information is encrypted and securely processed.
       </div>
 
       {errorMessage && (
-        <p className="border-terracotta/30 bg-terracotta/10 text-terracotta rounded-2xl border px-4 py-3 text-sm" role="alert">
+        <p
+          className="border-terracotta/30 bg-terracotta/10 text-terracotta rounded-2xl border px-4 py-3 text-sm"
+          role="alert"
+        >
           {errorMessage}
         </p>
       )}
