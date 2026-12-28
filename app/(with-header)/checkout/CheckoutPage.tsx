@@ -20,18 +20,21 @@ const initialFormData: ShippingInformationInput = {
   country: '',
 };
 
-export default function CheckoutPage({ user } : { user: UserDocument | null }) {
+export default function CheckoutPage({ user }: { user: UserDocument | null }) {
   const router = useRouter();
   const { data: session } = useSession();
-  const [formData, setFormData] = useState<ShippingInformationInput>(user
-    ? {
-      phoneNumber: user.phoneNumber || '',
-      address: user.address || '',
-      city: user.city || '',
-      stateOrProvince: user.stateOrProvince || '',
-      zip: user.zip || '',
-      country: user.country || ''
-    } : initialFormData);
+  const [formData, setFormData] = useState<ShippingInformationInput>(
+    user
+      ? {
+          phoneNumber: user.phoneNumber || '',
+          address: user.address || '',
+          city: user.city || '',
+          stateOrProvince: user.stateOrProvince || '',
+          zip: user.zip || '',
+          country: user.country || '',
+        }
+      : initialFormData,
+  );
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
@@ -78,9 +81,7 @@ export default function CheckoutPage({ user } : { user: UserDocument | null }) {
       <main className="mx-auto max-w-6xl px-6 py-14 md:py-20">
         {!session?.user?.id ? (
           <section className="bg-cream-deep border-pine/15 mx-auto max-w-xl rounded-3xl border px-6 py-12 text-center shadow-lg sm:px-8">
-            <p className="text-terracotta font-mono text-xs tracking-widest uppercase">
-              Checkout
-            </p>
+            <p className="text-terracotta font-mono text-xs tracking-widest uppercase">Checkout</p>
             <h1 className="text-pine mt-2 font-serif text-4xl tracking-tight">
               Sign in to continue.
             </h1>
@@ -108,7 +109,7 @@ export default function CheckoutPage({ user } : { user: UserDocument | null }) {
               </p>
               <Link
                 href="/cart"
-                className="text-pine mt-8 inline-flex text-sm font-semibold underline decoration-terracotta underline-offset-4 hover:text-terracotta"
+                className="text-pine decoration-terracotta hover:text-terracotta mt-8 inline-flex text-sm font-semibold underline underline-offset-4"
               >
                 Back to your bag
               </Link>
@@ -124,9 +125,12 @@ export default function CheckoutPage({ user } : { user: UserDocument | null }) {
                 </h2>
               </div>
 
-              <form className="space-y-5" onSubmit={handleSubmit}>
+              <form name="shipping-details-form" className="space-y-5" onSubmit={handleSubmit}>
                 <div>
-                  <label htmlFor="phoneNumber" className="text-coffee mb-2 block text-sm font-medium">
+                  <label
+                    htmlFor="phoneNumber"
+                    className="text-coffee mb-2 block text-sm font-medium"
+                  >
                     Phone number
                   </label>
                   <input
@@ -188,9 +192,7 @@ export default function CheckoutPage({ user } : { user: UserDocument | null }) {
                       autoComplete="address-level1"
                       required
                       value={formData.stateOrProvince}
-                      onChange={(event) =>
-                        handleFieldChange('stateOrProvince', event.target.value)
-                      }
+                      onChange={(event) => handleFieldChange('stateOrProvince', event.target.value)}
                       className="focus-ring border-coffee/44 text-pine w-full rounded-full border bg-white/60 px-4 py-3 text-sm"
                     />
                   </div>
@@ -251,7 +253,8 @@ export default function CheckoutPage({ user } : { user: UserDocument | null }) {
                   {isSubmitting ? 'Saving details...' : 'Save shipping information'}
                 </button>
                 <p className="text-coffee-soft text-center text-sm">
-                  After saving shipping information, you&apos;ll be redirected to a payment page to complete purchase.
+                  After saving shipping information, you&apos;ll be redirected to a payment page to
+                  complete purchase.
                 </p>
               </form>
             </section>

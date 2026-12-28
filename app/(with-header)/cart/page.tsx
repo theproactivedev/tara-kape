@@ -39,7 +39,9 @@ export default function CartPage() {
   const cartItems = cart?.items ?? [];
   const subtotal = cartItems.reduce((total, item) => {
     const product =
-      typeof item.product === 'object' && item.product !== null ? (item.product as CartProduct) : null;
+      typeof item.product === 'object' && item.product !== null
+        ? (item.product as CartProduct)
+        : null;
     const price = Number(product?.price ?? item.priceAtAdd ?? 0);
     return total + price * item.quantity;
   }, 0);
@@ -61,13 +63,15 @@ export default function CartPage() {
       <main className="mx-auto max-w-6xl px-6 py-14 md:py-20">
         <div className="mb-10 flex items-end justify-between gap-4">
           <div>
-            <p className="text-terracotta font-mono text-xs tracking-[0.22em] uppercase">Your bag</p>
+            <p className="text-terracotta font-mono text-xs tracking-[0.22em] uppercase">
+              Your bag
+            </p>
             <h1 className="text-pine mt-2 font-serif text-4xl tracking-tight md:text-5xl">
               Coffee for the next few mornings.
             </h1>
           </div>
 
-          <div className="hidden items-center gap-2 rounded-full border border-pine/20 bg-white/50 px-3 py-2 md:flex">
+          <div className="border-pine/20 hidden items-center gap-2 rounded-full border bg-white/50 px-3 py-2 md:flex">
             <ShoppingBag className="text-pine h-4 w-4" />
             <span className="text-sm font-medium">
               {cartItems.reduce((count, item) => count + item.quantity, 0)} items
@@ -93,7 +97,9 @@ export default function CartPage() {
             <section className="space-y-5">
               {cartItems.map((item) => {
                 const product =
-                  typeof item.product === 'object' && item.product !== null ? (item.product as CartProduct) : null;
+                  typeof item.product === 'object' && item.product !== null
+                    ? (item.product as CartProduct)
+                    : null;
                 const productId = product?._id ?? product?.id ?? undefined;
                 const unitPrice = Number(product?.price ?? item.priceAtAdd ?? 0);
                 const productNotes = Array.isArray(product?.notes) ? product.notes : [];
@@ -120,7 +126,7 @@ export default function CartPage() {
                         )}
                       </div>
 
-                      <div className="flex-1">
+                      <div className="item-details flex-1">
                         <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                           <div>
                             <p className="text-coffee/90 font-mono text-[10px] tracking-[0.22em] uppercase">
@@ -131,19 +137,17 @@ export default function CartPage() {
                             </h2>
                           </div>
 
-                          <p className="text-pine font-serif text-2xl">
-                            {formatPrice(lineTotal)}
-                          </p>
+                          <p className="text-pine font-serif text-2xl">{formatPrice(lineTotal)}</p>
                         </div>
 
-                        <div className="mt-3 flex flex-wrap gap-2 text-xs text-coffee md:text-sm">
+                        <div className="text-coffee mt-3 flex flex-wrap gap-2 text-xs md:text-sm">
                           {product?.origin ? (
-                            <span className="rounded-full border border-pine/20 bg-white/50 px-2.5 py-1">
+                            <span className="border-pine/20 rounded-full border bg-white/50 px-2.5 py-1">
                               {product.origin}
                             </span>
                           ) : null}
                           {product?.roast ? (
-                            <span className="rounded-full border border-pine/20 bg-white/50 px-2.5 py-1">
+                            <span className="border-pine/20 rounded-full border bg-white/50 px-2.5 py-1">
                               Roast {product.roast}/3
                             </span>
                           ) : null}
@@ -165,12 +169,12 @@ export default function CartPage() {
                         <div className="mt-5 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                           <div className="flex items-center gap-3">
                             <span className="text-coffee text-sm">Qty</span>
-                            <div className="border-pine/20 bg-white/70 inline-flex items-center overflow-hidden rounded-full border">
+                            <div className="border-pine/20 inline-flex items-center overflow-hidden rounded-full border bg-white/70">
                               <button
                                 type="button"
                                 aria-label="Decrease quantity"
                                 onClick={() => productId && handleQuantityChange(productId, -1)}
-                                className="focus-ring hover:bg-pine/5 flex h-10 w-10 items-center justify-center text-lg text-pine"
+                                className="focus-ring hover:bg-pine/5 text-pine flex h-10 w-10 items-center justify-center text-lg"
                               >
                                 <Minus className="h-4 w-4" />
                               </button>
@@ -185,16 +189,18 @@ export default function CartPage() {
                                 type="button"
                                 aria-label="Increase quantity"
                                 onClick={() => productId && handleQuantityChange(productId, 1)}
-                                className="focus-ring hover:bg-pine/5 flex h-10 w-10 items-center justify-center text-lg text-pine"
+                                className="focus-ring hover:bg-pine/5 text-pine flex h-10 w-10 items-center justify-center text-lg"
                               >
                                 <Plus className="h-4 w-4" />
                               </button>
                             </div>
                           </div>
 
-                          <div className="text-sm text-coffee">
+                          <div className="text-coffee text-sm">
                             <span className="mr-2">Unit price</span>
-                            <span className="text-pine font-semibold">{formatPrice(unitPrice)}</span>
+                            <span className="text-pine font-semibold">
+                              {formatPrice(unitPrice)}
+                            </span>
                           </div>
                         </div>
                       </div>
@@ -205,10 +211,12 @@ export default function CartPage() {
             </section>
 
             <aside className="border-pine/15 bg-cream-deep self-start rounded-[28px] border p-6 shadow-sm">
-              <p className="text-terracotta font-mono text-[11px] tracking-[0.22em] uppercase">Summary</p>
+              <p className="text-terracotta font-mono text-[11px] tracking-[0.22em] uppercase">
+                Summary
+              </p>
               <h3 className="text-pine mt-2 font-serif text-3xl">Total</h3>
 
-              <div className="mt-6 space-y-4 text-sm text-coffee">
+              <div className="text-coffee mt-6 space-y-4 text-sm">
                 <div className="flex items-center justify-between">
                   <span>Subtotal</span>
                   <span className="text-pine font-medium">{formatPrice(subtotal)}</span>
@@ -236,7 +244,7 @@ export default function CartPage() {
 
               <Link
                 href="/"
-                className="text-pine mt-4 inline-flex w-full items-center justify-center rounded-full border border-pine/20 bg-white/60 px-5 py-3 text-sm font-medium transition-colors hover:bg-white"
+                className="text-pine border-pine/20 mt-4 inline-flex w-full items-center justify-center rounded-full border bg-white/60 px-5 py-3 text-sm font-medium transition-colors hover:bg-white"
               >
                 Continue shopping
               </Link>

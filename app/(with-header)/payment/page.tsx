@@ -7,7 +7,7 @@ import { stripePromise } from '@/lib/stripe/stripe-client';
 import StripeCheckoutForm from './StripeCheckoutForm';
 import { useSession } from 'next-auth/react';
 
-export default function CheckoutPage() {
+export default function PaymentPage() {
   const { data: session } = useSession();
   const [clientSecret, setClientSecret] = useState('');
   const [paymentError, setPaymentError] = useState<string | null>(null);
@@ -136,7 +136,9 @@ export default function CheckoutPage() {
                 Finish your order.
               </h2>
               <p className="text-coffee mt-2 text-sm">
-                Select <span className="text-terracotta">Card</span>. Use <span className="text-terracotta">4242 4242 4242 4242</span> with any future expiry and CVC to test a successful payment.
+                Select <span className="text-terracotta">Card</span>. Use{' '}
+                <span className="text-terracotta">4242 4242 4242 4242</span> with any future expiry
+                and CVC to test a successful payment.
               </p>
             </div>
             <Elements stripe={stripePromise} options={{ clientSecret }}>
