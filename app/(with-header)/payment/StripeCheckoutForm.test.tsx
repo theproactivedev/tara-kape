@@ -40,7 +40,7 @@ describe('Stripe checkout form', () => {
     const confirmPayment = vi.fn();
     vi.mocked(useStripe).mockReturnValue({
       confirmPayment,
-    } as NonNullable<ReturnType<typeof useStripe>>);
+    } as unknown as NonNullable<ReturnType<typeof useStripe>>);
     vi.mocked(useElements).mockReturnValue(null);
 
     render(<StripeCheckoutForm />);
@@ -56,7 +56,7 @@ describe('Stripe checkout form', () => {
     const confirmPayment = vi.fn().mockResolvedValue({ error: undefined });
     vi.mocked(useStripe).mockReturnValue({
       confirmPayment,
-    } as NonNullable<ReturnType<typeof useStripe>>);
+    } as unknown as NonNullable<ReturnType<typeof useStripe>>);
 
     const elements = {} as unknown as NonNullable<ReturnType<typeof useElements>>;
     vi.mocked(useElements).mockReturnValue(elements);
@@ -80,7 +80,7 @@ describe('Stripe checkout form', () => {
     });
     vi.mocked(useStripe).mockReturnValue({
       confirmPayment,
-    } as NonNullable<ReturnType<typeof useStripe>>);
+    } as unknown as NonNullable<ReturnType<typeof useStripe>>);
 
     render(<StripeCheckoutForm />);
 
@@ -95,7 +95,7 @@ describe('Stripe checkout form', () => {
     const confirmPayment = vi.fn().mockResolvedValue({ error: {} });
     vi.mocked(useStripe).mockReturnValue({
       confirmPayment,
-    } as NonNullable<ReturnType<typeof useStripe>>);
+    } as unknown as NonNullable<ReturnType<typeof useStripe>>);
 
     render(<StripeCheckoutForm />);
 
@@ -110,7 +110,7 @@ describe('Stripe checkout form', () => {
     const confirmPayment = vi.fn().mockResolvedValue({ error: undefined });
     vi.mocked(useStripe).mockReturnValue({
       confirmPayment,
-    } as NonNullable<ReturnType<typeof useStripe>>);
+    } as unknown as NonNullable<ReturnType<typeof useStripe>>);
 
     render(<StripeCheckoutForm />);
 
@@ -134,7 +134,7 @@ describe('Stripe checkout form', () => {
       .mockReturnValueOnce(retryResult);
     vi.mocked(useStripe).mockReturnValue({
       confirmPayment,
-    } as NonNullable<ReturnType<typeof useStripe>>);
+    } as unknown as NonNullable<ReturnType<typeof useStripe>>);
 
     render(<StripeCheckoutForm />);
 
@@ -162,7 +162,7 @@ describe('Stripe checkout form', () => {
     const confirmPayment = vi.fn().mockReturnValue(confirmPaymentResult);
     vi.mocked(useStripe).mockReturnValue({
       confirmPayment,
-    } as NonNullable<ReturnType<typeof useStripe>>);
+    } as unknown as NonNullable<ReturnType<typeof useStripe>>);
 
     render(<StripeCheckoutForm />);
 
